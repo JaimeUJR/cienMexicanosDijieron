@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Mexicanos Dijeron</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="view-menu" class="view active">
+      <header class="hero-panel">
+        <div class="hero-copy">
+          <h1>100 Mexicanos Dijeron</h1>
+          <p>Juego de concurso para crear partidas, administrar rondas y jugar en modo tablero.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn primary" id="btn-new-game">Crear partida</button>
+          <button class="btn secondary" id="btn-view-history">Historial</button>
+          <button class="btn secondary" id="btn-manage-games">Administrar partidas</button>
+        </div>
+      </header>
+      <section class="menu-cards">
+        <article class="card">
+          <h2>Partida nueva</h2>
+          <p>Crea una partida completa con equipos, rondas y respuestas.</p>
+        </article>
+        <article class="card">
+          <h2>Historial</h2>
+          <p>Revisa las partidas finalizadas y elimina registros si lo necesitas.</p>
+        </article>
+        <article class="card">
+          <h2>Administración</h2>
+          <p>Gestiona partidas guardadas y edita preguntas antes de jugar.</p>
+        </article>
+      </section>
+    </section>
+    <section id="view-game-setup" class="view">
+      <div class="panel-header">
+        <h2>Crear partida</h2>
+        <button class="btn ghost" data-action="back">← Volver</button>
+      </div>
+      <form id="game-setup-form" class="form-grid">
+        <div class="form-field">
+          <label for="game-name">Nombre de la partida</label>
+          <input id="game-name" name="gameName" type="text" placeholder="Ej. Ronda Noche" required />
+        </div>
+        <div class="form-field">
+          <label for="team-a-name">Nombre Equipo A</label>
+          <input id="team-a-name" name="teamAName" type="text" placeholder="Equipo Azul" required />
+        </div>
+        <div class="form-field">
+          <label for="team-b-name">Nombre Equipo B</label>
+          <input id="team-b-name" name="teamBName" type="text" placeholder="Equipo Rojo" required />
+        </div>
+        <div class="form-field">
+          <label for="rounds-count">Número de rondas</label>
+          <input id="rounds-count" name="roundsCount" type="number" min="1" max="10" value="3" required />
+        </div>
+        <div class="form-field checkbox-field">
+          <label>
+            <input id="enable-double-round" name="enableDoubleRound" type="checkbox" />
+            Habilitar ronda doble
+          </label>
+        </div>
+        <div class="form-field checkbox-field">
+          <label>
+            <input id="enable-sounds" name="enableSounds" type="checkbox" checked />
+            Activar sonidos
+          </label>
+        </div>
+        <div class="form-full">
+          <button class="btn primary" type="submit">Crear partida</button>
+        </div>
+      </form>
+    </section>
+    <section id="view-game-config" class="view">
+      <div class="panel-header">
+        <h2>Configurar rondas</h2>
+        <button class="btn ghost" data-action="back">← Volver</button>
+      </div>
+      <div class="form-grid round-editor-shell">
+        <div id="round-config-list" class="round-editor"></div>
+        <div class="form-full config-actions">
+          <button class="btn primary" id="btn-save-rounds">Guardar y jugar</button>
+          <button class="btn secondary" id="btn-cancel-config">Cancelar</button>
+        </div>
+      </div>
+    </section>
+    <section id="view-manage-games" class="view">
+      <div class="panel-header">
+        <h2>Administrar partidas</h2>
+        <button class="btn ghost" data-action="back">← Volver</button>
+      </div>
+      <div id="games-list" class="list-panel"></div>
+    </section>
+    <section id="view-history" class="view">
+      <div class="panel-header">
+        <h2>Historial de partidas</h2>
+        <button class="btn ghost" data-action="back">← Volver</button>
+      </div>
+      <div id="history-list" class="list-panel"></div>
+      <div class="list-actions">
+        <button class="btn secondary" id="btn-clear-history">Limpiar historial</button>
+      </div>
+    </section>
+    <section id="view-game-play" class="view">
+      <div class="game-header">
+        <div>
+          <p class="small-label">Partida</p>
+          <h2 id="play-game-name"></h2>
+        </div>
+        <div class="game-header-actions">
+          <button class="btn ghost" data-action="back">Volver</button>
+          <button class="btn secondary" id="btn-toggle-sound">Sonido</button>
+          <button class="btn secondary" id="btn-fullscreen">Pantalla completa</button>
+        </div>
+      </div>
+      <div class="board-shell">
+        <div class="board-panel">
+          <div class="board-top">
+            <div class="board-status-card">
+              <span>Ronda</span>
+              <strong id="play-round-index">1</strong>
+            </div>
+            <div class="board-status-card">
+              <span>Equipo activo</span>
+              <strong id="play-active-team">Equipo A</strong>
+            </div>
+            <div class="board-status-card">
+              <span>Strikes</span>
+              <strong id="play-strikes">0 / 3</strong>
+            </div>
+            <div class="board-status-card board-question-card">
+              <span>Pregunta</span>
+              <strong id="play-question">Ingresa la ronda para ver la pregunta</strong>
+            </div>
+          </div>
+          <div class="board-grid" id="board-answers"></div>
+          <div class="board-footer">
+            <div class="footer-panel">
+              <span>Puntos ronda</span>
+              <strong id="round-score">0</strong>
+            </div>
+            <div class="footer-panel">
+              <span>Estado</span>
+              <strong id="play-status">Esperando respuesta</strong>
+            </div>
+          </div>
+        </div>
+        <aside class="score-panel">
+          <div class="score-card">
+            <h3 id="team-a-label">Equipo A</h3>
+            <p>Puntaje total</p>
+            <strong id="team-a-score">0</strong>
+          </div>
+          <div class="score-card active-card" id="team-b-card">
+            <h3 id="team-b-label">Equipo B</h3>
+            <p>Puntaje total</p>
+            <strong id="team-b-score">0</strong>
+          </div>
+          <div class="game-actions">
+            <button class="btn secondary" id="btn-reveal-all">Revelar respuestas</button>
+            <button class="btn secondary" id="btn-next-round">Siguiente ronda</button>
+            <button class="btn secondary" id="btn-reset-round">Reiniciar ronda</button>
+          </div>
+        </aside>
+      </div>
+      <div class="hidden-input-area">
+        <input id="hidden-answer-input" type="text" autocomplete="off" placeholder="Introduce respuesta aquí" />
+      </div>
+    </section>
+    <section id="view-game-end" class="view">
+      <div class="panel-header">
+        <h2>Partida finalizada</h2>
+      <button class="btn ghost" data-action="back">← Volver</button>
+      </div>
+      <div class="end-card">
+        <h3>🏆 Ganador</h3>
+        <p id="end-winner-name">Equipo Azul</p>
+        <strong id="end-winner-score">540 puntos</strong>
+        <div class="end-actions">
+          <button class="btn primary" id="btn-play-again">Jugar otra</button>
+          <button class="btn secondary" id="btn-return-home">Ir a inicio</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
